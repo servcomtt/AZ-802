@@ -16,7 +16,9 @@ Administrator Associate). Seven chapters follow the official skills outline from
 
 Each chapter has lessons with Microsoft Learn links and PowerShell walkthroughs, knowledge checks, Numbers to know,
 scenarios, labs, flashcards, a chapter quiz and original practice questions with an explanation for every option.
-All content was written for this app and checked against Microsoft Learn; there is no third-party question set.
+All lesson content and the original practice questions were written for this app and checked against Microsoft Learn.
+The practice quiz also includes a provided set of 153 third-party AZ-800/AZ-801 questions adapted to AZ-802 skills and
+reviewed against Microsoft Learn (numbers 1000 and up; corrected answer keys are marked in their explanations).
 Microsoft reports a scaled score of 1–1000 with 700 to pass; this app's PASS/NOT YET line is only a practice
 readiness line.
 

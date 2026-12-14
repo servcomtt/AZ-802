@@ -70,5 +70,6 @@ module.exports = {
   // strictProvided: true = the provided set (quiz_data_full.js, nums >= 1000) must pass the explanation, multi-select stem
   // count, answer-letter spread, repeated-sentence and hyphen-space checks (else each is a CI warning listing the numbers).
   // The older name strictProvidedExplanations is still accepted. Original practice questions are always strict.
-  bankQuality: { strictProvided: true, bestAnswer: [], duplicateSentence: [], duplicateOption: [], hyphenSpace: [] },
+  // The provided set (Library AZ-800/801 items) has one explanation per question, not per option: warnings only.
+  bankQuality: { strictProvided: false, bestAnswer: [], duplicateSentence: [], duplicateOption: [], hyphenSpace: [] },
 };
