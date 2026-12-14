@@ -8,9 +8,11 @@ here; change it in `H:\COURSES\Microsoft\MSCourseTemplate` and sync with
 - Content is original, grounded in Microsoft Learn. Keep every fact checkable there; cite with `learnLinks` / numbers `source`.
 - After editing content: `node scripts/build-content.js && npm run check:question-sync && npm test`.
 - Never change `storagePrefix` ('az802') once learners use the site.
-- Provided question set (nums 1000+): 153 third-party AZ-800/AZ-801 items from `H:\COURSES\Microsoft\Library\AZ-802`
+- Provided question set (nums 1000+): 278 third-party AZ-800/AZ-801 items from `H:\COURSES\Microsoft\Library\AZ-802`
   (reviewed against Microsoft Learn). `content/study-spa/quiz_data_full.js`, `content/src/question-images.json` and
   `content/study-spa/quiz_images/az802-*` are GENERATED: rerun `python3 az802-bank.py <Library/AZ-802> <this folder>`
+  (119 HOTSPOT/DRAG DROP items were recreated as dropdown/match/order/hotspot items from their figures: project
+  files microsoft/az802/interactive/part-*.json; the converter merges them)
   (project files microsoft/az802/) after the Library changes, then build. Never hand-edit them. Skipped items and the
   reasons are in `content/private/provided-bank-report.json` (git-ignored). Provided-set bank checks are warnings
   (`bankQuality.strictProvided: false`): the set has one explanation per question, not per option.
