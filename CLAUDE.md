@@ -16,4 +16,9 @@ here; change it in `H:\COURSES\Microsoft\MSCourseTemplate` and sync with
   files microsoft/az802/interactive/part-*.json); the converter merges them. Skipped items and the reasons are in
   `content/private/provided-bank-report.json` (git-ignored). Provided-set bank checks are warnings
   (`bankQuality.strictProvided: false`): the set has one explanation per question, not per option.
+- VCEHome set (nums 2000+n): 105 reviewed AZ-802 choice questions appended to `quiz_data_full.js` between the
+  `@@BEGIN VCEHOME` / `@@END VCEHOME` markers by `python H:\COURSES\Microsoft\Library\_tools\az802_vcehome_bank.py
+  <Library/AZ-802> <this folder>`, which reads `Library/AZ-802/_questions_vcehome_items.json`. az802-bank.py rewrites
+  the file and drops this block, so ALWAYS rerun the VCEHome script after it, then build. Skipped items (hotspot/drag-drop
+  with no answer area, duplicates of 1000+ items, unresolved reviews) and why: `content/private/vcehome-bank-report.json`.
 - Lesson diagrams live in `content/study-spa/quiz_images/learn/` (course-owned, referenced from the chapter topics).
