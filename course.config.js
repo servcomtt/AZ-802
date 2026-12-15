@@ -8,7 +8,7 @@
 // After editing, run: node scripts/build-content.js
 module.exports = {
   // Template version this course's engine files were last synced from (written by scripts/sync-template.js).
-  templateVersion: 'ms-template-v12',
+  templateVersion: 'ms-template-v13',
 
   // Identity
   slug: 'az802',                 // lowercase; db course slug, window.SB_COURSE, docker names

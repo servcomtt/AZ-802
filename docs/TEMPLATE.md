@@ -233,3 +233,11 @@ Smaller sites, with the readable sources unchanged.
   `no-cache`, scripts/styles with `?v=<hash>` one year `immutable`, everything else one hour.
 - Tests: `tests/build-dist.test.js` (skips without esbuild/sharp), `tests/ms-v12-server-static.test.js`; the Pages
   guard test now checks the allowlist in `build-dist.js`.
+
+## ms-template-v13
+
+- Security: `overrides: { minimatch: '^11.0.13' }` in the root and `question-importer` package.json (nodemon pulled
+  minimatch 10, open Dependabot alerts GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4). `overrides` is now one of the
+  package.json keys a sync merges into courses. After syncing, run `npm install` in the course so its lock file
+  picks the patched versions (this also lifts `qs` past 6.16.0 where an older lock still held it).
+- Test: `tests/ms-v13-deps.test.js`.
