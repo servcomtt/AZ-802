@@ -16,6 +16,7 @@ jobs:
   test:
     name: Test (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       matrix:
         node-version: [22, 24]
@@ -41,7 +42,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3 make g++
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci || npm install
 
       - name: Initialize database
         run: npm run db:init
@@ -64,6 +65,7 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -86,15 +88,18 @@ jobs:
 
       - name: Validate JSON files
         run: |
-          for f in $(find . -name '*.json' -not -path './node_modules/*'); do
-            python3 -c "import json; json.load(open('$f'))" && echo "OK: $f" || echo "INVALID: $f"
+          bad=0
+          for f in $(find . -name '*.json' -not -path '*/node_modules/*'); do
+            python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "::error::Invalid JSON: $f"; bad=1; }
           done
+          exit $bad
 
   docker:
     name: Docker Build
     runs-on: ubuntu-latest
     needs: [test]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
