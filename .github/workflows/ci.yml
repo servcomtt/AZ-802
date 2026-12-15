@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -75,7 +75,7 @@ jobs:
           echo "Scanning tracked files for potential secrets..."
           FOUND=$(git ls-files -z -- '*.js' '*.json' '*.html' '*.yml' '*.yaml' '*.md' '.env*' '*/.env*' \
             | xargs -0 grep -InHiE \
-              "(password|passwd|secret|api[_-]?key|token)[A-Za-z0-9_]*[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"']{8,}" \
+              "(password|passwd|secret|api[_-]?key|token)[A-Za-z0-9_]*[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]]{8,}[\"']" \
             | grep -vE '(^|/)tests/' \
             | grep -viE 'changeme|your-|example|placeholder|TOKEN_KEY|<[^>]+>|\$\{\{' || true)
           if [ -n "$FOUND" ]; then
@@ -106,7 +106,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 

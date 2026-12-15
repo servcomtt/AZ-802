@@ -208,3 +208,9 @@ Fixes from the December 2026 engine review (plan: Claude Doc "Course apps engine
 - `nodemon` is a dev dependency; the package name is `ms-course-template`.
 - Sync removes `.github/dependabot.yml` from courses (`RETIRED` in `scripts/template-lib.js`). Dependabot runs on the
   template only; courses get the updates with a sync.
+
+## ms-template-v11
+
+- CI secret scan: a value must have no spaces to count as a possible secret, so UI messages such as
+  `password_account: 'An account with this email…'` no longer fail the Lint job.
+- actions/setup-node v7 in CI and Pages (from Dependabot on the template).
