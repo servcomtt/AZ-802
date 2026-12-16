@@ -241,3 +241,11 @@ Smaller sites, with the readable sources unchanged.
   package.json keys a sync merges into courses. After syncing, run `npm install` in the course so its lock file
   picks the patched versions (this also lifts `qs` past 6.16.0 where an older lock still held it).
 - Test: `tests/ms-v13-deps.test.js`.
+
+## ms-template-v14
+
+- Chapter pages get a **Tips** tab, shown after Scenarios in the tab bar and the sidebar. It holds the chapter's
+  "Numbers to know" and "Commonly confused" card (chapter `numbers` / `numbersConfused`), which used to sit at the end of
+  the Topics tab. A chapter without them shows a short "No tips" card. Tab indices stay stable for saved state and
+  URLs: Tips is index 6 (slug `tips`) and `CH_TAB_ORDER` sets the display order; tab buttons and sidebar links carry
+  `data-tab`. Same change as isc2-template-v3 in ISC2CourseTemplate.
